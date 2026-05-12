@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Search, Mail, Headphones } from 'lucide-react';
 import { useState } from 'react';
 
 interface FAQItem {
@@ -12,65 +12,69 @@ export const HelpView = () => {
   const faqs: FAQItem[] = [
     {
       question: '¿Cómo funciona UniStay?',
-      answer: 'UniStay es una plataforma que conecta estudiantes con viviendas verificadas cerca de sus universidades. Simplemente busca, filtra por tus criterios y reserva tu alojamiento ideal en minutos.',
+      answer: 'UniStay conecta estudiantes con viviendas verificadas cerca de sus universidades. Busca, filtra por tus criterios y reserva el alojamiento ideal en minutos.',
     },
     {
       question: '¿Son seguras todas las viviendas?',
-      answer: 'Sí, todos nuestros anfitriones y propiedades se verifican cuidadosamente. Realizamos comprobaciones de identidad, revisamos documentación de la propiedad y contamos con reseñas de otros estudiantes.',
+      answer: 'Sí, verificamos anfitriones y propiedades cuidadosamente. Revisamos documentación, comprobamos identidad y garantizamos reseñas reales de otros estudiantes.',
     },
     {
       question: '¿Qué hacer si tengo un problema con mi alojamiento?',
-      answer: 'Nuestro equipo de soporte está disponible 24/7. Puedes contactarnos a través de la plataforma, por email o por teléfono. Estamos aquí para resolver cualquier inconveniente rápidamente.',
+      answer: 'Nuestro equipo de soporte está disponible 24/7. Contáctanos por la plataforma, email o teléfono y resolveremos tu inconveniente rápidamente.',
     },
     {
       question: '¿Cuál es la política de cancelación?',
-      answer: 'Las políticas de cancelación varían según el anfitrión. Puedes ver la política específica antes de confirmar tu reserva. Ofrecemos protección de pagos en todos los casos.',
+      answer: 'Las políticas de cancelación varían según el anfitrión. Puedes ver las condiciones antes de confirmar tu reserva y todas las contrataciones cuentan con protección de pagos.',
     },
     {
       question: '¿Puedo publicar mi propia vivienda?',
-      answer: 'Claro, cualquier propietario puede publicar su alojamiento en UniStay. Solo necesitas completar el formulario con fotos, descripción y detalles de la propiedad.',
+      answer: 'Sí, cualquier propietario puede publicar su alojamiento. Solo completa el formulario con fotos, descripción y detalles de la propiedad.',
     },
     {
       question: '¿Hay comisiones ocultas?',
-      answer: 'No, somos transparentes con los precios. El precio que ves incluye todo. No hay comisiones ocultas ni cargos sorpresas.',
+      answer: 'No, somos transparentes con los precios. El precio que ves incluye todo, sin cargos sorpresa ni comisiones ocultas.',
     },
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-8 py-16">
-      <div className="mb-12">
-        <h1 className="text-4xl font-extrabold text-primary dark:text-white mb-4 italic">
-          Centro de Ayuda
-        </h1>
-        <p className="text-lg text-slate-600 dark:text-slate-400">
-          Encuentra respuestas a las preguntas más frecuentes sobre UniStay.
-        </p>
+    <div className="max-w-5xl mx-auto px-8 py-16 space-y-12">
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] items-end">
+        <div>
+          <h1 className="text-5xl font-extrabold text-primary dark:text-white mb-4 italic leading-tight">
+            Centro de ayuda y soporte
+          </h1>
+          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-3xl">
+            Aquí encontrarás respuestas rápidas, un buscador de preguntas frecuentes y atención directa cuando lo necesites.
+          </p>
+        </div>
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 shadow-sm">
+          <div className="flex items-center gap-3 text-secondary dark:text-indigo-300 mb-4">
+            <Search size={20} />
+            <span className="font-semibold uppercase tracking-[0.2em] text-sm">Buscar FAQ</span>
+          </div>
+          <input
+            type="text"
+            placeholder="¿Cómo cambio mi contraseña?"
+            className="w-full rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-4 text-slate-900 dark:text-white focus:ring-2 focus:ring-secondary outline-none transition-all"
+          />
+        </div>
       </div>
 
-      {/* FAQ Accordion */}
       <div className="space-y-4">
         {faqs.map((faq, index) => (
-          <div
-            key={index}
-            className="glass-card rounded-2xl border overflow-hidden transition-all duration-300"
-          >
+          <div key={index} className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 shadow-sm overflow-hidden transition-all duration-300">
             <button
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-300"
+              className="w-full px-6 py-5 flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-300"
             >
-              <h3 className="text-lg font-bold text-primary dark:text-white text-left">
-                {faq.question}
-              </h3>
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white text-left">{faq.question}</h3>
               <ChevronDown
                 size={24}
-                className={`text-secondary dark:text-indigo-400 transition-transform duration-300 flex-shrink-0 ml-4 ${
-                  openIndex === index ? 'rotate-180' : ''
-                }`}
+                className={`text-secondary dark:text-indigo-400 transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}
               />
             </button>
-
             {openIndex === index && (
-              <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/30 text-slate-700 dark:text-slate-300 leading-relaxed animate-slideDown">
+              <div className="px-6 py-5 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 leading-relaxed animate-slideDown">
                 {faq.answer}
               </div>
             )}
@@ -78,27 +82,26 @@ export const HelpView = () => {
         ))}
       </div>
 
-      {/* Contact Section */}
-      <div className="mt-16 glass-card rounded-3xl p-8 border text-center">
-        <h2 className="text-2xl font-bold text-primary dark:text-white mb-4">
-          ¿Necesitas más ayuda?
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-6">
-          Si no encontraste la respuesta, contacta con nuestro equipo de soporte.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="mailto:soporte@unistay.com"
-            className="px-6 py-3 rounded-lg bg-secondary text-white font-bold hover:bg-primary transition-all duration-300"
-          >
-            Enviar Email
-          </a>
-          <a
-            href="tel:+34900123456"
-            className="px-6 py-3 rounded-lg border border-secondary text-secondary dark:text-indigo-400 font-bold hover:bg-secondary/10 dark:hover:bg-secondary/20 transition-all duration-300"
-          >
-            Llamar Ahora
-          </a>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-8 shadow-sm">
+          <div className="flex items-center gap-4 mb-4 text-secondary dark:text-indigo-300">
+            <Mail size={24} />
+            <div>
+              <p className="text-sm uppercase tracking-[0.2em] font-bold">Email de soporte</p>
+              <p className="text-slate-600 dark:text-slate-400">soporte@unistay.com</p>
+            </div>
+          </div>
+          <p className="text-slate-600 dark:text-slate-400">Escribe tus dudas y nuestro equipo te responderá en menos de 24 horas.</p>
+        </div>
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-8 shadow-sm">
+          <div className="flex items-center gap-4 mb-4 text-secondary dark:text-indigo-300">
+            <Headphones size={24} />
+            <div>
+              <p className="text-sm uppercase tracking-[0.2em] font-bold">Soporte telefónico</p>
+              <p className="text-slate-600 dark:text-slate-400">+34 900 123 456</p>
+            </div>
+          </div>
+          <p className="text-slate-600 dark:text-slate-400">Atención rápida y personalizada para resolver tus incidencias.</p>
         </div>
       </div>
     </div>

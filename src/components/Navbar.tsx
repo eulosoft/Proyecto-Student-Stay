@@ -39,10 +39,10 @@ export const Navbar = ({
   const [isLoading, setIsLoading] = useState(false);
 
   const navItems = [
-    { label: 'Find Housing', href: 'search' },
-    { label: 'Community', href: 'community' },
-    { label: 'List a Room', href: 'list-room' },
-    { label: 'Help', href: 'help' },
+    { label: 'Buscar alojamiento', href: 'search' },
+    { label: 'Comunidad', href: 'community' },
+    { label: 'Publicar habitación', href: 'list-room' },
+    { label: 'Ayuda', href: 'help' },
   ];
 
   const handleNavigation = (href: string) => {
