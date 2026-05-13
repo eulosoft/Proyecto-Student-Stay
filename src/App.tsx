@@ -1,20 +1,24 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { UniversityCard } from './components/UniversityCard';
-import { ListingCard } from './components/ListingCard';
-import { FilterBar } from './components/FilterBar';
-import { ListingDetails } from './components/ListingDetails';
-import { Breadcrumb } from './components/Breadcrumb';
-import { SearchView } from './components/SearchView';
-import { CommunityView } from './components/CommunityView';
-import { ListRoomView } from './components/ListRoomView';
-import { HelpView } from './components/HelpView';
-import type{ University, Listing, View } from './types';
-import { Footer } from './components/Footer';
-import { ListingCardSkeleton } from './components/ListingCardSkeleton';
-import { FeaturesSection } from './components/FeaturesSection';
-import { ToastContainer, useToast } from './components/Toast';
+import {
+  Navbar,
+  Hero,
+  UniversityCard,
+  ListingCard,
+  FilterBar,
+  ListingDetails,
+  Breadcrumb,
+  SearchView,
+  CommunityView,
+  ListRoomView,
+  HelpView,
+  ProfileView,
+  Footer,
+  ListingCardSkeleton,
+  FeaturesSection,
+  ToastContainer,
+  useToast,
+} from './components';
+import type { University, Listing, View, User } from './types';
 
 const MOCK_UNIVERSITIES: University[] = [
   { 
@@ -88,8 +92,23 @@ function App() {
   
   // --- Lógica de Modo Oscuro ---
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('theme') === 'dark';
+    const savedTheme = localStorage.getItem('theme');
+    // Si no hay tema guardado, default a light
+    if (!savedTheme) {
+      localStorage.setItem('theme', 'light');
+      return false;
+    }
+    return savedTheme === 'dark';
   });
+
+  useEffect(() => {
+    // Aplicar el tema inicial inmediatamente
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []); // Solo se ejecuta al montar
 
   useEffect(() => {
     if (darkMode) {
@@ -102,6 +121,8 @@ function App() {
   }, [darkMode]);
 
   const toggleDarkMode = () => setDarkMode(!darkMode);
+
+
   
   // --- Estados de Datos y UI ---
   const [listings, setListings] = useState<Listing[]>(MOCK_LISTINGS);
@@ -113,7 +134,11 @@ function App() {
   
   // --- Estados de Usuario ---
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [user, setUser] = useState<{ name: string; email: string; avatar?: string } | null>(null);
+  const [user, setUser] = useState<User | null>(() => {
+    const saved = localStorage.getItem('unistay-user');
+    return saved ? JSON.parse(saved) : null;
+  });
+  const [showLoginModal, setShowLoginModal] = useState(false);
   
   // --- Toast Notifications ---
   const { toasts, addToast, removeToast } = useToast();
@@ -160,7 +185,15 @@ function App() {
   const handleLogin = (email: string, password: string) => {
     // Simulación de login
     if (email && password) {
-      setUser({ name: 'Usuario Demo', email, avatar: undefined });
+      setUser({
+        name: 'Usuario Demo',
+        email,
+        avatar: 'https://avatar.iran.liara.run/public/80',
+        phone: '+34 600 123 456',
+        location: 'Madrid, España',
+        description: 'Apasionado por encontrar el mejor lugar para estudiar y compartir experiencias.',
+        verified: true,
+      });
       setIsLoggedIn(true);
       addToast('¡Inicio de sesión exitoso! 👋', 'success', 3000);
     }
@@ -169,7 +202,15 @@ function App() {
   const handleRegister = (name: string, email: string, password: string) => {
     // Simulación de registro
     if (name && email && password) {
-      setUser({ name, email, avatar: undefined });
+      setUser({
+        name,
+        email,
+        avatar: 'https://avatar.iran.liara.run/public/80',
+        phone: '+34 600 123 456',
+        location: 'Madrid, España',
+        description: 'Nuevo miembro de UniStay listo para encontrar alojamiento ideal.',
+        verified: true,
+      });
       setIsLoggedIn(true);
       addToast('¡Cuenta creada exitosamente! 🎉', 'success', 3000);
     }
@@ -188,16 +229,39 @@ function App() {
     }
   };
 
+  const handleUpdateProfileDetails = (updates: Partial<User>) => {
+    if (user) {
+      setUser({ ...user, ...updates });
+      addToast('Datos del perfil actualizados', 'success', 3000);
+    }
+  };
+
   const handleSocialLogin = (provider: 'google' | 'facebook', userData: any) => {
     // Simulación de login social
     setUser({
       name: userData.name,
       email: userData.email,
-      avatar: userData.avatar
+      avatar: userData.avatar,
+      phone: provider === 'google' ? '+34 600 654 321' : '+34 600 987 654',
+      location: 'Barcelona, España',
+      description: 'Usuario social autenticado listo para encontrar alojamiento conectado.',
+      verified: true,
     });
     setIsLoggedIn(true);
     addToast(`¡Conectado con ${provider === 'google' ? 'Google' : 'Facebook'}! 👋`, 'success', 3000);
   };
+
+  const openLoginModal = () => setShowLoginModal(true);
+  const closeLoginModal = () => setShowLoginModal(false);
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('unistay-user', JSON.stringify(user));
+    } else {
+      localStorage.removeItem('unistay-user');
+    }
+  }, [user]);
+
   // Función para manejar la navegación
   const handleNavigate = (newView: string) => {
     setView(newView as View);
@@ -218,6 +282,8 @@ function App() {
       items.push({ label: 'Publicar Alojamiento', active: true });
     } else if (view === 'help') {
       items.push({ label: 'Centro de Ayuda', active: true });
+    } else if (view === 'profile') {
+      items.push({ label: 'Mi Perfil', active: true });
     }
     return items;
   };
@@ -239,6 +305,9 @@ function App() {
           onSocialLogin={handleSocialLogin}
           onLogout={handleLogout}
           onUpdateProfileImage={handleUpdateProfileImage}
+          showLoginModal={showLoginModal}
+          onOpenLoginModal={openLoginModal}
+          onCloseLoginModal={closeLoginModal}
         />
         
         {/* Breadcrumb - mostrar solo si no es home o details al inicio */}
@@ -320,6 +389,7 @@ function App() {
           {view === 'community' && <CommunityView />}
           {view === 'list-room' && <ListRoomView />}
           {view === 'help' && <HelpView />}
+          {view === 'profile' && <ProfileView user={user} onRequestLogin={openLoginModal} onUpdateProfile={handleUpdateProfileDetails} />}
         </div>
 
         <ToastContainer toasts={toasts} onRemove={removeToast} />

@@ -1,5 +1,5 @@
 import { ArrowLeft, Users, ShieldCheck } from 'lucide-react'; 
-import type { Listing } from '../types';
+import type { Listing } from '../../types';
 
 interface Props {
   listing: Listing;

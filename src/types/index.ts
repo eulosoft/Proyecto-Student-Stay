@@ -12,7 +12,7 @@ export interface Listing {
   description?: string;
 }
 
-export type View = 'home' | 'details' | 'search' | 'community' | 'list-room' | 'help';
+export type View = 'home' | 'details' | 'search' | 'community' | 'list-room' | 'help' | 'profile';
 
 export interface University {
   id: string;

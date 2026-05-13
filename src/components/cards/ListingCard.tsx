@@ -1,6 +1,6 @@
 import { Heart, MapPin, Wifi, Wind, Coffee, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import type { Listing } from '../types';
+import type { Listing } from '../../types';
 
 export const ListingCard = ({ listing }: { listing: Listing }) => {
   const [isFavorited, setIsFavorited] = useState(false);

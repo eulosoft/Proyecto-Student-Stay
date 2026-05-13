@@ -1,4 +1,4 @@
-import { type University } from '../types';
+import { type University } from '../../types';
 import { BookOpen } from 'lucide-react';
 
 export const UniversityCard = ({ uni }: { uni: University }) => (

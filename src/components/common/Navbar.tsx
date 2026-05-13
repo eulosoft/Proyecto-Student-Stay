@@ -12,6 +12,9 @@ interface NavbarProps {
   onSocialLogin: (provider: 'google' | 'facebook', userData: any) => void;
   onLogout: () => void;
   onUpdateProfileImage: (imageUrl: string) => void;
+  showLoginModal: boolean;
+  onOpenLoginModal: () => void;
+  onCloseLoginModal: () => void;
 }
 
 export const Navbar = ({ 
@@ -24,11 +27,13 @@ export const Navbar = ({
   onRegister, 
   onSocialLogin,
   onLogout, 
-  onUpdateProfileImage 
+  onUpdateProfileImage,
+  showLoginModal,
+  onOpenLoginModal,
+  onCloseLoginModal,
 }: NavbarProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
   const [loginData, setLoginData] = useState({ email: '', password: '' });
@@ -41,6 +46,7 @@ export const Navbar = ({
   const navItems = [
     { label: 'Buscar alojamiento', href: 'search' },
     { label: 'Comunidad', href: 'community' },
+    { label: 'Mi Perfil', href: 'profile' },
     { label: 'Publicar habitación', href: 'list-room' },
     { label: 'Ayuda', href: 'help' },
   ];
@@ -54,7 +60,7 @@ export const Navbar = ({
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     onLogin(loginData.email, loginData.password);
-    setShowLoginModal(false);
+    onCloseLoginModal();
     setLoginData({ email: '', password: '' });
   };
 
@@ -104,7 +110,7 @@ export const Navbar = ({
           };
 
       onSocialLogin(provider, mockUserData);
-      setShowLoginModal(false);
+      onCloseLoginModal();
       setShowRegisterModal(false);
     } catch (error) {
       setErrors({ social: 'Error al conectar con ' + provider });
@@ -259,6 +265,16 @@ export const Navbar = ({
                           Cambiar foto
                         </button>
                       </label>
+                      <button
+                        onClick={() => {
+                          handleNavigation('profile');
+                          setProfileMenuOpen(false);
+                        }}
+                        className="flex items-center gap-2 w-full px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors duration-200"
+                      >
+                        <User className="w-4 h-4" />
+                        Mi Perfil
+                      </button>
                       <button className="flex items-center gap-2 w-full px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors duration-200">
                         <Settings className="w-4 h-4" />
                         Configuración
@@ -276,7 +292,7 @@ export const Navbar = ({
                   <div className="p-4 space-y-2">
                     <button
                       onClick={() => {
-                        setShowLoginModal(true);
+                        onOpenLoginModal();
                         setProfileMenuOpen(false);
                       }}
                       className="flex items-center gap-2 w-full px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors duration-200"
@@ -337,7 +353,7 @@ export const Navbar = ({
           {/* Close on overlay click */}
           <div
             className="absolute inset-0 cursor-pointer"
-            onClick={() => setShowLoginModal(false)}
+            onClick={onCloseLoginModal}
           />
 
           {/* Modal Container */}
@@ -350,7 +366,7 @@ export const Navbar = ({
               {/* Close Button */}
               <button
                 type="button"
-                onClick={() => setShowLoginModal(false)}
+                onClick={onCloseLoginModal}
                 className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-200 hover:scale-110 active:scale-95 z-10"
                 aria-label="Cerrar modal"
               >
@@ -436,7 +452,7 @@ export const Navbar = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setShowLoginModal(false);
+                        onCloseLoginModal();
                         setShowForgotPasswordModal(true);
                       }}
                       className="text-xs font-medium text-secondary hover:text-secondary/80 transition-colors"
@@ -464,7 +480,7 @@ export const Navbar = ({
 
                 <button
                   type="button"
-                  onClick={() => setShowLoginModal(false)}
+                  onClick={onCloseLoginModal}
                   className="w-full text-slate-600 dark:text-slate-400 font-semibold py-3 px-4 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300"
                 >
                   Cancelar
@@ -476,7 +492,7 @@ export const Navbar = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setShowLoginModal(false);
+                      onCloseLoginModal();
                       setShowRegisterModal(true);
                     }}
                     className="font-semibold text-secondary hover:text-secondary/80 transition-colors"
@@ -721,7 +737,7 @@ export const Navbar = ({
                       type="button"
                       onClick={() => {
                         setShowForgotPasswordModal(false);
-                        setShowLoginModal(true);
+                        onOpenLoginModal();
                         setForgotPasswordEmail('');
                       }}
                       className="w-full text-slate-600 dark:text-slate-400 font-semibold py-3 px-4 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-300"

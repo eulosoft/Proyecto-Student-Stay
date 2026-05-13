@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, School, Calendar, Wallet, Navigation } from 'lucide-react';
-import { SearchField } from './SearchField';
+import { SearchField } from '../common/SearchField';
 
 const universities = [
   'Madrid Central',

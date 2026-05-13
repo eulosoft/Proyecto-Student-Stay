@@ -1,4 +1,4 @@
-import { Skeleton } from './Skeleton';
+import { Skeleton } from '../common/Skeleton';
 
 export const ListingCardSkeleton = () => (
   <div className="bg-white rounded-2xl overflow-hidden border border-indigo-50 shadow-sm flex flex-col h-full">
